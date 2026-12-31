@@ -49,14 +49,6 @@ class RootSubmodel(BaseSettingsModel):
     )
 
 
-default_roots = [
-    RootSubmodel(
-        name="work",
-        path="C:/projects_local",
-    )
-]
-
-
 def provider_resolver():
     """Return a list of value/label dicts for the enumerator.
 
@@ -163,7 +155,6 @@ class LocalSubmodel(BaseSettingsModel):
                              enum_resolver=defined_sited_enum_resolver)
 
     local_roots: list[RootSubmodel] = Field(
-        default=default_roots,
         title="Local roots overrides",
         scope=["site"],
         description="Overrides for local root(s)."
